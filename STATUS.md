@@ -1,29 +1,31 @@
-# Status
-- Done: venv, repo, PlantVillage downloaded (data/raw/plantvillage_hf)
-- In progress: cnn/build_manifest.py (leaf-grouped splits)
-- Next: PyTorch Dataset, MobileNetV3 frozen-backbone run
-- Open: wheat dataset source, which crops to keep
+# Status (updated 2026-12-06)
 
+## Where the project is
+Stage 1 (leaf-disease CNN) is finished enough to build on. Stages 2-5 have not started.
 
-## Results so far
-- Model: MobileNetV3-Large (timm, ImageNet-pretrained), 224 px, 17 classes (tomato, potato, maize), trained on PlantVillage with a leaf-grouped split, class-weighted loss, two-phase training (head 3 epochs, fine-tune 7).
-- Lab validation (PlantVillage): accuracy 97.8%, macro-F1 0.977.
-- Field test (PlantDoc test split, 111 images of 13 classes, CC BY 4.0): accuracy 27.0% (about 20-36% with n=111).
-- Confidence thresholds do not help on field images: accuracy on kept predictions stays about 28% from 0.5 to 0.95.
-- Unknown crops (125 PlantDoc images of other crops): only 21% rejected at 0.5, 82% at 0.9.
-- Main errors: crop mix-ups (potato vs tomato), early vs late blight, corn lesion types, watermarks and busy scenes.
-- Limitations: corn leaf groups use a proxy (leaf map covers no corn); PlantDoc test is tiny and noisy; 4 classes have no field images.
-## Next
-1. Fine-tune with PlantDoc train images (deduplicated, 20% held out as field-val).
-2. Add FieldPlant as a second untouched field test.
-3. Re-choose confidence thresholds on field-val.
-4. Compare a second backbone.
-5. Wheat and more KPK crops, then RF models, grounded advisory chat, Streamlit app, evaluation.
+| Part | State |
+|---|---|
+| Leaf-disease CNN (MobileNetV3-Large, 17 classes: tomato, potato, maize) | Done: v2 trained and evaluated |
+| Field-image evaluation (PlantDoc, FieldPlant) | Done |
+| Random Forest crop and fertilizer models, rebuilt from scratch | Not started |
+| Advisory layer (guide library, retrieval, English and Urdu, expert fallback) | Not started |
+| Chat interface and Streamlit app (crop selector, top-3, Grad-CAM) | Not started |
+| Wheat and more KPK crops, "other crop" class | Not started |
+| Full-system vs RF-only evaluation, small usability test, report | Not started |
 
-## Field fine-tuning (PlantDoc train, 1,219 images kept, 14 near-duplicates of test dropped, x5 repeat)
-- Lab val: 97.9% accuracy, macro-F1 0.978 (unchanged).
-- Field test (PlantDoc test, 111 images): 27.0% -> 44.1% (about 35-53%).
-- Confidence now informative: 65.1% accuracy on kept predictions at 0.95 (39% coverage), vs. flat 28% before.
-- Unknown-crop rejection got worse (63% at 0.9, was 82%): needs an "other" class or an OOD score.
-- Remaining weak points: Northern leaf blight vs Gray leaf spot, potato early vs late blight, mosaic virus (10%).
-- PlantDoc test used twice; later development should use FieldPlant and field-val only.
+## Headline results (details in NOTES.md)
+- Lab validation (PlantVillage): 97.6% accuracy, macro-F1 0.977.
+- PlantDoc test (independent field images, never trained on): 27.0% (original) -> 44.1% (v1) -> 50.5% (v2, about 41-60%).
+- FieldPlant held-out test: 19.6% -> 35.9% -> 91.3%, but only 3 classes and 64 of 92 images are healthy tomato. In-domain result, not evidence of generalization.
+
+## Next steps
+1. Commit the v2 results and back up models/mobilenetv3_large_100_field2_best.pt (model files are git-ignored).
+2. Rebuild the Random Forest crop and fertilizer models in this repo (needs the original dataset names).
+3. Build the advisory layer: guide library, retrieval, English and Urdu answers, "ask a local expert" fallback.
+4. Build the Streamlit app around the top-3 design.
+5. Add wheat (Pakistan Zenodo set, CC BY 4.0) and an "other crop" class, then retrain.
+6. Evaluate the full system against RF-only, run a small usability test, write the report.
+
+## Open decisions
+- Which datasets the original Kissan AI Random Forest models used.
+- Confidence thresholds for the "ask an expert" fallback: choose on field-validation data, never on a test set.

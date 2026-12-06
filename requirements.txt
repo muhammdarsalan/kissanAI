@@ -20,6 +20,7 @@ httpcore2==2.16.0
 httpx2==2.16.0
 huggingface_hub==2.4.0
 idna==3.20
+ImageHash==4.3.2
 Jinja2==3.1.6
 joblib==1.6.0
 kiwisolver==1.5.1
@@ -38,6 +39,7 @@ propcache==0.5.4
 pyarrow==26.0.1
 pyparsing==3.3.3
 python-dateutil==4.0.0
+PyWavelets==1.10.0
 PyYAML==6.0.3
 safetensors==0.8.0
 scikit-learn==1.9.1

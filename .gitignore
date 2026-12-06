@@ -1,9 +1,12 @@
 .venv/
 data/raw/
 data/field_test/
+data/field_test2/
+data/field_test3/
 models/*.pt
 __pycache__/
 .ipynb_checkpoints/
 .env
-*.keykissanAI_source_review.zip
+*.key
+kissanAI_source_review.zip
 project_structure.txt

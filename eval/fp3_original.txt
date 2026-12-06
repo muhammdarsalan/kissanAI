@@ -1,0 +1,32 @@
+﻿FIELD accuracy: 0.196 on 92 images
+                             mean  count
+true                                    
+Corn_(maize)___Common_rust_  0.05     22
+Corn_(maize)___healthy       1.00      6
+Tomato___healthy             0.17     64
+most common mistakes:
+ true                         pred                                              
+Tomato___healthy             Tomato___Late_blight                                  23
+                             Tomato___Early_blight                                 18
+Corn_(maize)___Common_rust_  Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot    15
+                             Corn_(maize)___Northern_Leaf_Blight                    5
+Tomato___healthy             Corn_(maize)___healthy                                 5
+                             Tomato___Leaf_Mold                                     4
+                             Tomato___Tomato_Yellow_Leaf_Curl_Virus                 2
+                             Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot     1
+Corn_(maize)___Common_rust_  Corn_(maize)___healthy                                 1
+
+threshold  coverage  accuracy_on_kept
+      0.0     1.000             0.196
+      0.5     0.837             0.182
+      0.7     0.674             0.129
+      0.8     0.522             0.146
+      0.9     0.413             0.184
+     0.95     0.228             0.238
+
+UNKNOWN leaves: 200 images
+  rejected at threshold 0.5: 0.260
+  rejected at threshold 0.7: 0.490
+  rejected at threshold 0.8: 0.610
+  rejected at threshold 0.9: 0.760
+  rejected at threshold 0.95: 0.850
